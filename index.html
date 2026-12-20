@@ -44,7 +44,7 @@ svg.tick{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-
 #side{width:100%;display:flex;flex-direction:column;position:relative;min-width:0}
 header{background:var(--brand);box-shadow:0 1px 0 #ffffff12;color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;min-height:60px}
 header .mut{color:#d5f0ec}
-#search{background:#ffffff26;border:0;color:#fff;border-radius:22px;padding:9px 16px}
+#search{background:#ffffff26;border:0;color:#fff;border-radius:18px;padding:6px 14px;font-size:14px}
 #search::placeholder{color:#d5f0ec}
 #net{font-size:12px;text-align:center;background:#f59e0b;color:#000;padding:3px}
 #list{flex:1;overflow:auto;padding-bottom:90px}
@@ -96,7 +96,7 @@ header .mut{color:#d5f0ec}
 @keyframes bl{50%{opacity:.2}}
 #welcome{display:none;text-align:center}
 #welcome img{width:190px;display:block;margin:0 auto 12px}
-.brandimg{width:42px;height:42px;flex:none}
+.brandimg{width:30px;height:30px;flex:none}
 .banner{background:#000;border-radius:14px;padding:8px}.banner img{width:100%;display:block}
 .link{cursor:pointer;color:var(--accent2)}
 #page{position:fixed;inset:0;z-index:8;background:var(--bg2);display:flex;flex-direction:column;align-items:center}
@@ -191,10 +191,29 @@ body.locked #app,body.locked #page,body.locked #wrap,body.locked #viewer,body.lo
 .ct{touch-action:none;user-select:none}.ct.scr video{object-fit:contain;transform-origin:center}.ct video{transform-origin:center}
 .ct .cf{position:absolute;top:6px;right:8px;background:#0009;border:0;color:#fff;border-radius:8px;width:28px;height:28px;font-size:15px;z-index:2}
 #call.mini .cf{display:none}.ct.zoomed{outline:2px solid #22d3ee}
-#callBanner{padding:8px 14px;background:linear-gradient(90deg,#0e7490,#1d4ed8);color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:14px}
-#callBanner .btn.sm{padding:4px 14px;margin:0;width:auto}
 
 .srv{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.srv .dot{width:10px;height:10px;border-radius:50%;background:#888}.srv .grow{flex:1;min-width:0}.srv .host{font-size:12px;cursor:pointer}.srv em{font-style:normal;font-size:13px;min-width:56px;text-align:left}.srv .chip{border:1px solid var(--line);background:transparent;color:inherit;border-radius:14px;padding:4px 10px;font-size:12px}
+#online{border-bottom:1px solid var(--line);background:var(--bg);padding:6px 0 4px}
+#online .ot{font-size:12px;color:var(--mut);padding:0 14px 4px}
+#online .oi{display:flex;gap:10px;overflow-x:auto;padding:0 10px;scrollbar-width:none}
+#online .oi::-webkit-scrollbar{display:none}
+#online button{flex:none;width:58px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:0}
+#online button .ell{max-width:58px;display:block}
+.gjoin{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:1px 12px;font-size:12px;margin-top:3px;cursor:pointer}
+.loc{display:flex;gap:10px;align-items:center;padding:8px 10px;margin:2px 0;background:#0000000d;border-radius:10px;text-decoration:none;color:inherit}
+.loc .locp{font-size:28px}
+.locs{display:flex;gap:6px;margin:4px 0}.locs a{background:#0000000d;border-radius:14px;padding:3px 10px;font-size:12px;color:var(--accent2);text-decoration:none}
+.mname{font-size:13px;margin-bottom:2px;opacity:.85}
+#monNote{position:fixed;top:0;left:0;right:0;z-index:99999;background:#b91c1c;color:#fff;text-align:center;padding:5px 8px;font-size:13px}
+#monBar{position:fixed;top:0;left:0;right:0;z-index:99998;background:#0f766e;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}
+#monBar .grow{flex:1}#monBar button{background:#fff;color:#b91c1c;border:0;border-radius:10px;padding:6px 14px}
+.hint{font-size:12px;color:var(--mut);line-height:1.8}
+.codeb{direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:var(--bg2);padding:8px;border-radius:8px;word-break:break-all;user-select:all}
+#auth .feat{list-style:none;padding:0;margin:8px 0 0;color:#e5e7eb;font-size:13px;line-height:2.1;text-align:right;width:100%}
+#intro{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 20% 10%,#7c3aed55,transparent 50%),radial-gradient(circle at 85% 90%,#0ea5e955,transparent 50%),#05060d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center}
+#intro .e{font-size:84px}#intro h2{margin:0;font-size:22px}#intro p{margin:0;max-width:320px;line-height:2;color:#cbd5e1}
+#intro .dots{display:flex;gap:6px}#intro .dots i{width:8px;height:8px;border-radius:4px;background:#ffffff40}#intro .dots i.on{background:#fff;width:22px}
+#intro .btn{max-width:260px}#intro a{color:#94a3b8;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
@@ -207,11 +226,12 @@ body.locked #app,body.locked #page,body.locked #wrap,body.locked #viewer,body.lo
       <input id="aName" placeholder="نام شما" maxlength="40" hidden>
       <input id="aUser" placeholder="نام کاربری (انگلیسی)" dir="ltr" autocomplete="username" autocapitalize="off" maxlength="33" required>
       <input id="aPhone" type="tel" inputmode="tel" placeholder="شماره موبایل (مثل 09123456789)" dir="ltr" autocomplete="tel" maxlength="18" hidden>
-      <input id="aPass" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" dir="ltr" autocomplete="current-password" required>
+      <input id="aPass" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" dir="ltr" autocomplete="current-password" required>
       <input id="aSecond" type="password" placeholder="رمز دوم" dir="ltr" maxlength="64" hidden>
       <button class="btn" id="aBtn">ورود</button>
       <a id="aSwitch">حساب ندارید؟ ثبت‌نام کنید</a>
     </form>
+    <ul class="feat"><li>💬 گفتگوی خصوصی، گروه و کانال</li><li>📞 تماس صوتی و تصویری، تماس گروهی با لینک</li><li>🎵 ارسال عکس، ویدیو، موسیقی و موقعیت مکانی</li><li>🤖 ساخت ربات برای خودتان</li><li>🔔 اعلان پیام و تماس</li><li>🎨 تم‌های رنگی و محیط کاملاً فارسی</li></ul>
   </div>
 </div>
 
@@ -223,6 +243,7 @@ body.locked #app,body.locked #page,body.locked #wrap,body.locked #viewer,body.lo
       <img class="brandimg" src="/logo-round.webp" alt="ایران گرام">
     </header>
     <div id="net" hidden>در حال اتصال…</div>
+    <div id="online" hidden></div>
     <div id="list"></div>
     <button id="fab" aria-label="گفتگوی جدید"></button>
   </div>
@@ -233,7 +254,6 @@ body.locked #app,body.locked #page,body.locked #wrap,body.locked #viewer,body.lo
       <div class="row grow" id="head" style="padding:0"></div>
       <div class="callbtns" id="callBtns"></div>
     </header>
-    <div id="callBanner" hidden></div>
     <div id="msgs"></div>
     <div id="blockbar" hidden></div>
     <div id="compose" hidden>
@@ -256,6 +276,7 @@ body.locked #app,body.locked #page,body.locked #wrap,body.locked #viewer,body.lo
 <div id="toast" hidden></div>
 <input type="file" id="pickMedia" accept="image/*,video/*" multiple hidden>
 <input type="file" id="pickFile" multiple hidden>
+<input type="file" id="pickMusic" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
 <input type="file" id="pickAvatar" accept="image/*" hidden>
 
 <script>
@@ -355,11 +376,13 @@ function avatar(o, cls='') {
   return `<div class="av ${cls} ${on}" style="background:hsl(${hue},55%,45%)">${inner}</div>`;
 }
 const tickOf = o => o && o.verified ? '<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="تأییدشده"><circle cx="12" cy="12" r="11"/><path d="M7 12.500l3.500 3.500L17 9"/></svg>' : '';
-const nameOf = (o, text) => `<span class="name"><b class="ell">${esc(text)}</b>${tickOf(o)}</span>`;
+const nameOf = (o, text) => `<span class="name"><b class="ell">${esc(text)}</b>${tickOf(o)}${o && o.bot ? ' 🤖' : ''}</span>`;
+const isMusic = f => f && f.kind === 'audio' && f.name && !/^voice\./i.test(f.name);
 const preview = m => {
   if (!m) return '';
   if (m.service) return m.service;
-  const f = m.file ? ({ image: '🖼 عکس', video: '🎬 ویدیو', audio: '🎤 صوت', file: '📎 ' + m.file.name })[m.file.kind] : '';
+  if (m.loc) return '📍 موقعیت مکانی';
+  const f = m.file ? ({ image: '🖼 عکس', video: '🎬 ویدیو', audio: isMusic(m.file) ? '🎵 ' + m.file.name : '🎤 صوت', file: '📎 ' + m.file.name })[m.file.kind] : '';
   return [f, m.text].filter(Boolean).join(' ');
 };
 
@@ -432,11 +455,10 @@ async function start() {
     else { toast(e.message); setTimeout(start, 4000); }
     return;
   }
-  $('auth').hidden = true; $('app').hidden = false; connect(); checkCallLink();
+  $('auth').hidden = true; $('app').hidden = false; connect(); checkCallLink(); loadOnline(); intro(); setInterval(() => document.hidden || loadOnline(), 30000);
   refreshServers().then(autoPick).catch(() => {});
   if (pushOK() && Notification.permission === 'granted' && store.get('gp_push') !== '0') pushOn(false).catch(() => {}); else setTimeout(pushAsk, 2500);
 }
-const faDigits = v => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 let blockedNow = false;
 function showBlocked(b) {
   if (blockedNow) return;
@@ -547,13 +569,13 @@ function onEvent(d) {
     const c = chats.get(d.chatId); if (!c) return;
     if (d.userId === me.id) { c.lastRead = d.upto; if (!c.last || d.upto >= c.last.id) c.unread = 0; renderList(); }
     else { c.readUpto = Math.max(c.readUpto, d.upto); if (cur && cur.id === c.id) { cur.readUpto = c.readUpto; renderMsgs(); } }
-  } else if (/^(call|room)-/.test(d.type)) { callEvent(d);
+  } else if (/^(call|room|mon)-/.test(d.type)) { callEvent(d);
   } else if (d.type === 'typing') {
     const t = { name: d.name, until: Date.now() + 4000 }; typing.set(d.chatId, t); renderHead(); renderList();
     setTimeout(() => { if (typing.get(d.chatId) === t) { typing.delete(d.chatId); renderHead(); renderList(); } }, 4100);
   } else if (d.type === 'presence') {
     for (const c of chats.values()) if (c.peer && c.peer.id === d.userId) { c.peer.online = d.online; c.peer.lastSeen = d.lastSeen; }
-    renderHead(); renderList();
+    renderHead(); renderList(); clearTimeout(onlineT); onlineT = setTimeout(loadOnline, 1500);
   }
 }
 let actx;
@@ -580,7 +602,18 @@ function chatRow(c) {
     ${c.unread ? `<span class="badge">${fa(c.unread)}</span>` : ''}</div></div></div>`;
 }
 const userRow = (u, extra='') => `<div class="row" data-user="${esc(u.id)}" ${extra}>${avatar(u)}<div class="grow">${nameOf(u, u.name)}<div class="mut ell" dir="auto">@${esc(u.username)}</div></div></div>`;
+let onlineList = [], onlineTotal = 0, onlineT;
+function renderOnline() {
+  const el = $('online'); if (!el || !me) return;
+  const l = onlineList.filter(u => u.id !== me.id);
+  el.hidden = !l.length || !!$('search').value.trim();
+  if (el.hidden) return;
+  el.innerHTML = `<div class="ot">🟢 کاربران آنلاین (${fa(onlineTotal - 1 > 0 ? onlineTotal - 1 : l.length)})</div><div class="oi">${l.map(u => `<button data-user="${esc(u.id)}">${avatar(u)}<span class="ell">${esc(u.name)}</span></button>`).join('')}</div>`;
+}
+const loadOnline = async () => { try { const d = await api('GET', '/api/online'); onlineList = d.users; onlineTotal = d.total || d.users.length; renderOnline(); } catch {} };
+$('online').onclick = e => { const b = e.target.closest('[data-user]'); if (b) openDM(b.dataset.user); };
 function renderList() {
+  renderOnline();
   const q = $('search').value.trim().toLowerCase().replace(/^@/, '');
   let list = [...chats.values()].sort((a, b) => b.lastTs - a.lastTs);
   let html;
@@ -642,16 +675,15 @@ function renderHead() {
   const sub = t ? (cur.type === 'group' ? t.name + ' ' : '') + 'در حال نوشتن…' :
     cur.type === 'dm' ? seen(cur.peer) : cur.type === 'saved' ? '' : fa(cur.count) + (cur.type === 'channel' ? ' دنبال‌کننده' : ' عضو');
   renderCallBtns();
-  $('head').innerHTML = `${avatar(cur, 'sm')}<div class="grow">${nameOf(cur, cur.title)}<div class="mut ell">${cur.ttl ? '⏱ ' + TTL[cur.ttl] + ' · ' : ''}${esc(sub)}</div></div>`;
+  const live = cur.type === 'group' && cur.member && cur.room && !(CALL && CALL.id === cur.room);
+  $('head').innerHTML = `${avatar(cur, 'sm')}<div class="grow">${nameOf(cur, cur.title)}<div class="mut ell">${cur.ttl ? '⏱ ' + TTL[cur.ttl] + ' · ' : ''}${esc(sub)}</div>${live ? '<button class="gjoin" id="gJoin">📞 پیوستن به تماس</button>' : ''}</div>`;
+  if (live) $('gJoin').onclick = e => { e.stopPropagation(); roomSheet(cur.room); };
 }
 function renderCallBtns() {
   const dm = cur && cur.type === 'dm' && cur.canPost && cur.peer, grp = cur && cur.type === 'group' && cur.member && cur.admin;
   $('callBtns').innerHTML = dm || grp ? `<button class="ib" id="cVoice" aria-label="تماس صوتی">${icon('phone')}</button><button class="ib" id="cVideo" aria-label="تماس تصویری">${icon('video')}</button>` : '';
   if (dm) { $('cVoice').onclick = () => startCall(cur, false); $('cVideo').onclick = () => startCall(cur, true); }
   if (grp) { $('cVoice').onclick = () => groupCall(cur, false); $('cVideo').onclick = () => groupCall(cur, true); }
-  const live = cur && cur.type === 'group' && cur.member && cur.room && !(CALL && CALL.id === cur.room);
-  $('callBanner').hidden = !live;
-  if (live) { $('callBanner').innerHTML = '📞 تماس گروهی در جریان است <button class="btn sm" id="cJoin">پیوستن</button>'; $('cJoin').onclick = () => roomSheet(cur.room); }
 }
 $('head').onclick = () => cur && cur.type !== 'saved' && chatInfo();
 function renderBar() {
@@ -681,9 +713,10 @@ function fileHtml(f) {
   const u = BASE + '/files/' + esc(f.id);
   if (f.kind === 'image') return `<img class="media" src="${u}" alt="عکس" loading="lazy" data-view="${u}">`;
   if (f.kind === 'video') return `<video class="media" src="${u}#t=0.1" controls playsinline preload="metadata"></video>`;
-  if (f.kind === 'audio') return `<audio src="${u}" controls preload="metadata"></audio>`;
+  if (f.kind === 'audio') return `${isMusic(f) ? `<div class="mname ell" dir="auto">🎵 ${esc(f.name)}</div>` : ''}<audio src="${u}" controls preload="metadata"></audio>`;
   return `<a class="doc" href="${u}" download="${esc(f.name)}"><i>${icon('file')}</i><div class="grow"><div dir="auto">${esc(f.name)}</div><div class="mut">${sizeStr(f.size)}</div></div></a>`;
 }
+const locHtml = l => { const a = +l.lat, o = +l.lng; return `<a class="loc" href="https://www.openstreetmap.org/?mlat=${a}&mlon=${o}#map=16/${a}/${o}" target="_blank" rel="noopener noreferrer"><span class="locp">📍</span><div><b>موقعیت مکانی</b><div class="mut" dir="ltr">${a.toFixed(5)}, ${o.toFixed(5)}${l.acc ? ' · ±' + (+l.acc) + 'm' : ''}</div></div></a><div class="locs"><a href="https://www.google.com/maps?q=${a},${o}" target="_blank" rel="noopener noreferrer">Google Maps</a><a href="geo:${a},${o}">برنامهٔ نقشه</a><a href="https://www.openstreetmap.org/directions?to=${a},${o}" target="_blank" rel="noopener noreferrer">مسیریابی</a></div>`; };
 const linkify = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 function msgHtml(m) {
   const mine = m.from === me.id;
@@ -692,12 +725,12 @@ function msgHtml(m) {
   const tick = mine && cur.type !== 'channel' && cur.type !== 'saved' ? (cur.readUpto >= m.id ? '<span class="read">✓✓</span>' : '<span>✓</span>') : '';
   return `${who}${m.fwd ? `<div class="mut ${m.fwdId ? 'link' : ''}" ${m.fwdId ? `data-fwd="${esc(m.fwdId)}"` : ''}>↪ هدایت‌شده از ${esc(m.fwd)}</div>` : ''}
   ${m.replyPreview ? `<div class="quote" data-goto="${+m.reply}"><b>${esc(m.replyPreview.name)}</b><div class="ell" dir="auto">${esc(m.replyPreview.text)}</div></div>` : ''}
-  ${m.file ? fileHtml(m.file) : ''}${m.text ? `<div class="txt">${linkify(m.text)}</div>` : ''}
+  ${m.loc ? locHtml(m.loc) : ''}${m.file ? fileHtml(m.file) : ''}${m.text ? `<div class="txt">${linkify(m.text)}</div>` : ''}
   ${reacts ? `<div class="reacts">${reacts}</div>` : ''}
   <div class="meta">${tick}<span>${time(m.ts)}</span>${m.edited ? '<span>ویرایش‌شده</span>' : ''}</div>`;
 }
 function pendingHtml(p) {
-  const f = p.file ? (p.url && p.kind === 'image' ? `<img class="media" src="${p.url}" alt="">` : `<div dir="auto">📎 ${esc(p.file.name)}</div>`) : '';
+  const f = p.loc ? '<div>📍 در حال ارسال موقعیت…</div>' : p.file ? (p.url && p.kind === 'image' ? `<img class="media" src="${p.url}" alt="">` : `<div dir="auto">📎 ${esc(p.file.name)}</div>`) : '';
   return `${f}${p.text ? `<div class="txt">${esc(p.text)}</div>` : ''}
   ${p.error ? `<div class="danger">${esc(p.error)}</div><div class="chips"><button data-retry="${p.clientId}">تلاش دوباره</button><button data-cancel="${p.clientId}">حذف</button></div>`
     : p.file ? `<div class="bar"><b style="width:${p.progress}%"></b></div><div class="chips"><button data-cancel="${p.clientId}">لغو</button></div>` : ''}
@@ -855,7 +888,7 @@ function deliver(p) {
     try {
       if (p.file && !p.fileId) p.fileId = (await uploadFile(p.file, p)).id;
       if (p.cancelled) return;
-      const { message } = await api('POST', `/api/chats/${p.chatId}/messages`, { text: p.text, fileId: p.fileId, reply: p.reply, clientId: p.clientId });
+      const { message } = await api('POST', `/api/chats/${p.chatId}/messages`, { text: p.text, fileId: p.fileId, reply: p.reply, clientId: p.clientId, loc: p.loc });
       pending = pending.filter(x => x !== p); if (p.url) URL.revokeObjectURL(p.url);
       if (cur && cur.id === p.chatId && !msgs.some(m => m.id === message.id)) { msgs.push(message); msgs.sort((a, b) => a.id - b.id); }
       const c = chats.get(p.chatId); if (c) { c.last = message; c.lastTs = message.ts; renderList(); }
@@ -869,7 +902,7 @@ function deliver(p) {
 /* ---------- پیوست ---------- */
 $('attach').onclick = () => {
   const s = sheet('<h2>پیوست</h2>');
-  actions(s, [['🖼 عکس یا ویدیو', () => { closeSheet(); $('pickMedia').click(); }], ['📎 فایل (بدون فشرده‌سازی)', () => { closeSheet(); $('pickFile').click(); }]]);
+  actions(s, [['🖼 عکس یا ویدیو', () => { closeSheet(); $('pickMedia').click(); }], ['🎵 موسیقی', () => { closeSheet(); $('pickMusic').click(); }], ['📎 فایل (بدون فشرده‌سازی)', () => { closeSheet(); $('pickFile').click(); }], ['📍 موقعیت مکانی', sendLocation]]);
 };
 async function shrink(file, max, square) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type) && !square) return file;
@@ -887,14 +920,30 @@ async function shrink(file, max, square) {
   } catch { if (square) throw new Error('این عکس قابل خواندن نیست'); return file; }
   finally { URL.revokeObjectURL(url); }
 }
-function picked(input, asFile) {
+const AUDIO_EXT = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', flac: 'audio/flac', ogg: 'audio/ogg', opus: 'audio/ogg', oga: 'audio/ogg', weba: 'audio/webm' };
+function sendLocation() {
+  if (!cur) return; const chatId = cur.id;
+  if (!navigator.geolocation) return toast('مرورگر شما از موقعیت مکانی پشتیبانی نمی‌کند');
+  sheet('<h2>📍 ارسال موقعیت مکانی</h2><div class="hint" id="locSt">موقعیت فعلی شما فقط برای همین گفتگو فرستاده می‌شود. پس از زدن دکمه، اجازهٔ دسترسی به مکان را تأیید کنید.</div><button class="btn" id="locGo">ارسال موقعیت من</button>');
+  $('locGo').onclick = () => {
+    $('locGo').disabled = true; $('locSt').textContent = 'در حال یافتن موقعیت…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      closeSheet(); if (!cur || cur.id !== chatId) return;
+      const p = newPending({ loc: { lat: +pos.coords.latitude.toFixed(6), lng: +pos.coords.longitude.toFixed(6), acc: Math.round(pos.coords.accuracy || 0) } });
+      setCtx(); deliver(p);
+    }, err => { $('locGo').disabled = false; $('locSt').textContent = err.code === 1 ? 'اجازهٔ مکان داده نشد؛ آن را در تنظیمات مرورگر مجاز کنید.' : 'موقعیت پیدا نشد؛ GPS را روشن کنید و دوباره بزنید.'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
+  };
+}
+function picked(input, asFile, force) {
   input.onchange = () => {
     const files = [...input.files].slice(0, 10); input.value = '';
     if (!files.length || !cur) return;
     const chatId = cur.id, urls = [];
+    if (force === 'audio') for (let i = 0; i < files.length; i++) { const f = files[i], ext = (f.name.split('.').pop() || '').toLowerCase(); if (!/^audio\//.test(f.type) && AUDIO_EXT[ext]) files[i] = new File([f], f.name, { type: AUDIO_EXT[ext] }); else if (f.type === 'audio/mp3') files[i] = new File([f], f.name, { type: 'audio/mpeg' }); }
     const first = files[0], kind = asFile ? 'file' : first.type.split('/')[0];
     let prev = `<div dir="auto">📎 ${esc(first.name)} — ${sizeStr(first.size)}</div>`;
     if (kind === 'image' || kind === 'video') { const u = URL.createObjectURL(first); urls.push(u); prev = kind === 'image' ? `<img class="preview" src="${u}" alt="">` : `<video class="preview" src="${u}" controls playsinline></video>`; }
+    else if (kind === 'audio') { const u = URL.createObjectURL(first); urls.push(u); prev = `<div dir="auto">🎵 ${esc(first.name)} — ${sizeStr(first.size)}</div><audio src="${u}" controls style="width:100%"></audio>`; }
     const s = sheet(`<h2>ارسال ${files.length > 1 ? fa(files.length) + ' فایل' : 'فایل'}</h2>${prev}<input id="cap" placeholder="توضیح (اختیاری)" maxlength="1000"><button class="btn">ارسال</button>`);
     sheetCleanup = () => urls.forEach(u => URL.revokeObjectURL(u));
     s.querySelector('.btn').onclick = guard(async () => {
@@ -911,7 +960,7 @@ function picked(input, asFile) {
     });
   };
 }
-picked($('pickMedia'), false); picked($('pickFile'), true);
+picked($('pickMedia'), false); picked($('pickFile'), true); picked($('pickMusic'), false, 'audio');
 
 /* ---------- پیام صوتی ---------- */
 let rec = null;
@@ -1063,6 +1112,7 @@ const chatInfo = guard(async () => {
       peoplePicker(p.lastChild, async u => { try { await call('members', { userId: u.id, action: 'add' }); toast(u.name + ' اضافه شد'); chatInfo(); } catch (e) { toast(e.message); } }, new Set(members.map(m => m.id)));
     }],
     c.type !== 'saved' && c.member && (dm ? c.canPost : c.admin) && ['⏱ حذف خودکار: ' + TTL[c.ttl], () => pick('حذف خودکار پیام‌های جدید این گفتگو', TTL, c.ttl, v => call('ttl', { ttl: +v }))],
+    dm && !c.peer.bot && ['🚩 گزارش کاربر', () => reportUser(c.peer)],
     dm && [c.blocked ? '✅ رفع مسدودی' : '⛔ مسدود کردن', async () => { await api('POST', '/api/block', { userId: c.peer.id, block: !c.blocked }); closeSheet(); await loadChats(); }, !c.blocked],
     dm && ['🗑 حذف گفتگو برای هر دو', () => confirmSheet('کل گفتگو برای هر دو نفر حذف شود؟', () => api('DELETE', `/api/chats/${id}`).then(() => { chats.delete(id); closeChat(); })), true],
     !dm && c.member && !c.owner && ['🚪 خروج از ' + word, () => confirmSheet('خارج می‌شوید؟', async () => { await call('leave'); chats.delete(id); closeChat(); }), true],
@@ -1079,6 +1129,7 @@ const chatInfo = guard(async () => {
       const act = action => async () => { await call('members', { userId: u.id, action }); closeSheet(); toast('انجام شد'); };
       actions(p, [
         ['💬 ارسال پیام', () => openDM(u.id)],
+        ['🚩 گزارش کاربر', () => reportUser(u)],
         c.owner && u.role !== 'admin' && ['⭐ مدیر کردن', act('admin')],
         c.owner && u.role === 'admin' && ['برداشتن مدیریت', act('unadmin')],
         c.admin && u.role !== 'owner' && (c.owner || u.role !== 'admin') && ['حذف از ' + word, act('remove'), true],
@@ -1135,6 +1186,12 @@ async function settingsPage() {
       { icon: 'save', label: 'پیام‌های ذخیره‌شده', go: openSaved },
       me.staff && { icon: 'user', label: '🛡 پنل مدیریت', go: () => openPage(adminHome) },
     ] },
+    { title: 'پشتیبانی', items: [
+      { icon: 'user', label: '🤖 ربات‌ها', sub: 'ساخت ربات و دریافت توکن', go: () => openPage(botsPage) },
+      { icon: 'bell', label: '🐞 گزارش باگ', go: bugSheet },
+      { icon: 'bell', label: '💡 پیشنهاد و انتقاد', go: feedbackSheet },
+      { icon: 'shield', label: 'ℹ️ دربارهٔ ما', go: () => openPage(aboutPage) },
+    ] },
     { items: [{ icon: 'out', label: 'خروج از حساب', danger: true, go: () => confirmSheet('از حساب خارج می‌شوید؟', () => logout()) }] },
     { html: '<div class="pad"><div class="banner"><img src="/logo.webp" alt="ایران گرام"></div></div>' },
   ]);
@@ -1142,6 +1199,7 @@ async function settingsPage() {
 
 /*PANEL*/
 /* ---------- پنل مدیریت ---------- */
+const faDigits = v => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const tehran = t => t ? new Date(t + 210 * 60000).toLocaleString('fa-IR-u-ca-persian', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/[,،]/, ' —') : '—';
 const STATUS = { active: ['فعال', 'ok'], banned: ['مسدود', ''], suspended: ['تعلیق', 'warn'] };
 const infoRows = list => list.filter(Boolean).map(([k, v]) => `<div class="info"><span>${esc(k)}</span><span dir="auto">${esc(v)}</span></div>`).join('');
@@ -1167,6 +1225,8 @@ async function adminHome(alive) {
       { icon: 'bell', label: 'کاربران آنلاین', value: fa(d.online), go: users('online') },
       { icon: 'devices', label: 'گروه‌ها و کانال‌ها', value: fa(d.groups + d.channels), go: () => openPage(adminChats()) },
       { icon: 'devices', label: '🌐 سرورها', go: () => openPage(adminServers) },
+      { icon: 'bell', label: '🎧 نظارت بر تماس', go: () => openPage(adminMonitor) },
+      { icon: 'user', label: '📋 گزارش‌ها و پیشنهادها', go: () => openPage(adminReports) },
       { icon: 'timer', label: 'گزارش عملیات مدیران', go: () => openPage(adminLog) },
     ] },
     { items: [{ label: '🔄 تازه‌سازی', go: refreshPage }] },
@@ -1361,6 +1421,42 @@ async function adminServers(alive) {
 function addServerSheet() {
   sheet(`<h2>افزودن سرور آینه</h2><input id="sName" placeholder="نام (مثلاً آینه ۱)" maxlength="40"><input id="sUrl" dir="ltr" placeholder="https://mirror.example.workers.dev"><button class="btn" id="sOk">افزودن</button>`);
   $('sOk').onclick = guard(async () => { await adminApi('POST', '/servers', { action: 'add', name: $('sName').value, url: $('sUrl').value }); closeSheet(); if (typeof refreshServers === 'function') refreshServers().catch(() => {}); toast('اضافه شد'); refreshPage(); });
+}
+
+
+/* ---------- نظارت بر تماس (به هر دو طرف اطلاع داده می‌شود) ---------- */
+async function adminMonitor(alive) {
+  const { calls } = await adminApi('GET', '/calls'); if (!alive()) return;
+  const can = typeof monitorJoin === 'function', mins = t => faDigits(Math.max(0, Math.round((Date.now() - t) / 60000))) + ' دقیقه';
+  render('نظارت بر تماس', [
+    { note: can ? 'با «پیوستن» صدای تماس را می‌شنوید. به شرکت‌کنندگان اعلام می‌شود: «مدیر در حال نظارت بر شما».' : 'شنیدن تماس فقط در خود برنامه ممکن است (این صفحه فقط فهرست را نشان می‌دهد). به شرکت‌کنندگان اعلام می‌شود.', html: calls.length ? calls.map(c => `<div class="srv" style="gap:10px"><div class="grow"><b>${c.kind === 'dm' ? '📞' : '👥'} ${esc(c.title)} ${c.video ? '🎥' : ''}</b><div class="mut" dir="auto">${esc(c.names.join('، '))} · ${mins(c.since)}${c.monitored ? ' · 🎧 تحت نظارت' : ''}</div></div>${can ? `<button class="btn sm" data-id="${esc(c.id)}">🎧 پیوستن</button>` : ''}</div>`).join('') : '<div class="empty">هیچ تماس فعالی وجود ندارد</div>' },
+    { items: [{ label: '🔄 تازه‌سازی', go: refreshPage }] },
+  ]);
+  if (can) $('pageBody').querySelectorAll('button[data-id]').forEach(b => b.onclick = guard(() => monitorJoin(b.dataset.id)));
+}
+
+/* ---------- گزارش‌ها: کاربر، باگ، پیشنهاد و انتقاد ---------- */
+let repType = '', repStatus = 'new';
+const REPT = { user: '🚩 گزارش کاربر', bug: '🐞 باگ', feedback: '💡 پیشنهاد و انتقاد' };
+async function adminReports(alive) {
+  const { reports } = await adminApi('GET', `/reports?type=${repType}&status=${repStatus}`); if (!alive()) return;
+  const chip = (k, v, cur, name) => `<button data-${name}="${k}" class="${cur === k ? 'on' : ''}">${v}</button>`;
+  const card = r => `<div class="pad" style="border-bottom:1px solid var(--line);gap:4px" data-r="${esc(r.id)}">
+    <div><b>${REPT[r.type]}${r.kind === 'criticism' ? ' · انتقاد' : r.kind === 'suggestion' ? ' · پیشنهاد' : ''}</b> <span class="mut">${esc(r.atText)}</span></div>
+    <div class="mut">از: ${esc(r.byName)} <span dir="ltr">@${esc(r.byUser)}</span></div>
+    ${r.target ? `<div>علیه: <a class="link" data-u="${esc(r.target.id)}">${esc(r.target.name)} @${esc(r.target.username)}</a> — ${esc(r.reasonText)}${r.target.status !== 'active' ? ' (' + (STATUS[r.target.status] || ['؟'])[0] + ')' : ''}</div>` : ''}
+    ${r.text ? `<div dir="auto" style="white-space:pre-wrap">${esc(r.text)}</div>` : ''}
+    ${r.info ? `<div class="mut" dir="ltr" style="font-size:11px">${esc(r.info)}</div>` : ''}
+    <div class="chips"><button data-a="${r.status === 'done' ? 'reopen' : 'done'}">${r.status === 'done' ? 'بازگشایی' : '✅ رسیدگی شد'}</button><button data-a="delete">🗑 حذف</button></div></div>`;
+  render('گزارش‌ها', [
+    { html: `<div class="pad"><div class="chips" id="fT">${chip('', 'همه', repType, 't')}${Object.entries(REPT).map(([k, v]) => chip(k, v, repType, 't')).join('')}</div><div class="chips" id="fS">${chip('new', 'جدید', repStatus, 's')}${chip('done', 'رسیدگی‌شده', repStatus, 's')}${chip('', 'همه', repStatus, 's')}</div></div>` },
+    { note: reports.length ? '' : 'موردی نیست', html: reports.map(card).join('') },
+  ]);
+  const body = $('pageBody');
+  body.querySelectorAll('#fT button').forEach(b => b.onclick = () => { repType = b.dataset.t; refreshPage(); });
+  body.querySelectorAll('#fS button').forEach(b => b.onclick = () => { repStatus = b.dataset.s; refreshPage(); });
+  body.querySelectorAll('[data-u]').forEach(a => a.onclick = () => openPage(adminUserPage(a.dataset.u)));
+  body.querySelectorAll('[data-r] [data-a]').forEach(b => b.onclick = guard(async () => { await adminApi('POST', '/reports/' + b.closest('[data-r]').dataset.r, { action: b.dataset.a }); refreshPage(); }));
 }
 
 /* ---------- تماس صوتی و تصویری ---------- */
@@ -1591,6 +1687,7 @@ function cleanup() {
   for (const p of c.peers.values()) try { p.pc && p.pc.close(); } catch {}
   try { c.local.getTracks().forEach(t => t.stop()); } catch {}
   try { c.wake && c.wake.release(); } catch {}
+  try { c.mon && c.mon.pc && c.mon.pc.close(); } catch {} monNote(false);
   if ($('call')) { $('call').hidden = true; $('callGrid').innerHTML = ''; }
   document.body.classList.remove('incall'); $('call').classList.remove('mini');
 }
@@ -1639,6 +1736,7 @@ async function joinRoom(id, video) {
     CALL = { kind: 'room', id, peers: new Map(), local, video, since: Date.now() };
     showCall('تماس گروهی');
     for (const p of d.peers) await makePeer(p.id, p.name, p);
+    if (d.monitor) monStart(id, d.monitor);
     CALL.pinger = setInterval(() => api('POST', `/api/rooms/${id}/ping`).then(r => { for (const u of [...CALL.peers.keys()]) if (!r.peers.includes(u)) dropPeer(u); }).catch(e => { if (/وجود ندارد|نیستید/.test(e.message)) endCall(true); }), 15000);
     if (!d.peers.length) toast('لینک را برای دوستانتان بفرستید (دکمهٔ 🔗)');
   } catch (e) { local.getTracks().forEach(t => t.stop()); toast(e.message); }
@@ -1694,9 +1792,165 @@ function callEvent(d) {
     if (CALL && CALL.id === d.roomId) onSignal(d.from, d.data);
   } else if (d.type === 'room-leave') {
     if (CALL && CALL.id === d.roomId) dropPeer(d.userId);
-  }
+  } else if (d.type === 'mon-start') monStart(d.id, d.monitor);
+  else if (d.type === 'mon-stop') { if (CALL && CALL.id === d.id) monStop(); }
+  else if (d.type === 'mon-signal') monSignal(d);
+  else if (d.type === 'mon-end') { if (MON && MON.id === d.id) monitorEnd('تماس پایان یافت یا نظارت متوقف شد', false); }
 }
 
+/* ---------- نظارت مدیر بر تماس: دو طرف مطلع می‌شوند ---------- */
+let MON = null, MONPRE = null;
+function monNote(on) {
+  let n = $('monNote');
+  if (!on) { if (n) n.remove(); return; }
+  if (!n) { n = document.createElement('div'); n.id = 'monNote'; n.textContent = '🛡 مدیر در حال نظارت بر شما'; document.body.append(n); }
+}
+const monSig = (id, to, data) => api('POST', `/api/mon/${id}/signal`, { to, data }).catch(() => {});
+async function monStart(id, mon) {
+  if (!CALL || CALL.id !== id || !mon) return;
+  monStop(); monNote(true);
+  const m = CALL.mon = { id: mon.id, name: mon.name, chain: Promise.resolve() };
+  try {
+    const pc = m.pc = new RTCPeerConnection({ iceServers: await iceServers() });
+    if (!CALL || CALL.mon !== m) { pc.close(); return; }
+    for (const t of CALL.local.getAudioTracks()) pc.addTrack(t, CALL.local);
+    pc.onicecandidate = e => { if (e.candidate) monSig(id, mon.id, { ice: e.candidate }); };
+    await pc.setLocalDescription(await pc.createOffer());
+    monSig(id, mon.id, { sdp: pc.localDescription });
+  } catch {}
+}
+function monStop() { if (CALL && CALL.mon) { try { CALL.mon.pc && CALL.mon.pc.close(); } catch {} CALL.mon = null; } monNote(false); }
+function monSignal(d) {
+  if (CALL && CALL.id === d.id && CALL.mon && d.from === CALL.mon.id) {
+    const m = CALL.mon;
+    m.chain = m.chain.then(async () => { try { if (d.data.sdp) await m.pc.setRemoteDescription(d.data.sdp); else if (d.data.ice) await m.pc.addIceCandidate(d.data.ice); } catch {} });
+  } else if (MON && MON.id === d.id) {
+    MON.chain = MON.chain.then(() => monHandle(d)).catch(() => {});
+  } else if (MONPRE && MONPRE.id === d.id) MONPRE.q.push(d);
+}
+async function monHandle(d) {
+  const M = MON; if (!M) return; const uid = d.from, data = d.data || {};
+  let e = M.pcs.get(uid);
+  if (data.sdp) {
+    if (e) { try { e.pc.close(); } catch {} e.audio && e.audio.remove(); }
+    const pc = new RTCPeerConnection({ iceServers: await iceServers() }); e = { pc, ice: [], audio: null }; M.pcs.set(uid, e);
+    pc.ontrack = ev => {
+      if (!e.audio) { e.audio = document.createElement('audio'); e.audio.autoplay = true; e.audio.playsInline = true; document.body.append(e.audio); }
+      e.audio.srcObject = ev.streams[0] || new MediaStream([ev.track]); e.audio.play().catch(() => {}); monBar();
+    };
+    pc.onicecandidate = ev => { if (ev.candidate) monSig(M.id, uid, { ice: ev.candidate }); };
+    await pc.setRemoteDescription(data.sdp);
+    for (const c of e.ice.splice(0)) try { await pc.addIceCandidate(c); } catch {}
+    await pc.setLocalDescription(await pc.createAnswer());
+    monSig(M.id, uid, { sdp: pc.localDescription });
+    M.heard.add(uid); monBar();
+  } else if (data.ice) {
+    if (!e || !e.pc.remoteDescription) { const q = M.early.get(uid) || []; q.push(data.ice); M.early.set(uid, q); if (e) e.ice = q; }
+    else try { await e.pc.addIceCandidate(data.ice); } catch {}
+  }
+}
+function monBar() {
+  let b = $('monBar'); if (!MON) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'monBar'; b.innerHTML = '<span class="grow" id="monTx"></span><button id="monEnd">پایان نظارت</button>'; document.body.append(b); $('monEnd').onclick = () => monitorEnd('', true); }
+  $('monTx').textContent = '🎧 در حال شنیدن: ' + [...MON.names.values()].join('، ');
+}
+async function monitorJoin(id) {
+  if (MON) throw new Error('در حال نظارت بر تماس دیگری هستید');
+  if (CALL) throw new Error('ابتدا تماس خودتان را پایان دهید');
+  MONPRE = { id, q: [] };
+  let d; try { d = await adminApi('POST', `/calls/${id}/monitor`); } catch (e) { MONPRE = null; throw e; }
+  const pre = MONPRE.q; MONPRE = null;
+  MON = { id, pcs: new Map(), early: new Map(), heard: new Set(), names: new Map(d.participants.map(p => [p.id, p.name])), chain: Promise.resolve() };
+  MON.ping = setInterval(() => api('POST', `/api/mon/${id}/ping`).then(r => { if (MON && MON.id === id) { MON.names = new Map(r.participants.map(p => [p.id, p.name])); monBar(); } }).catch(() => monitorEnd('تماس پایان یافته است', false)), 15000);
+  for (const x of pre) monSignal(x);
+  monBar(); toast('نظارت شروع شد؛ به شرکت‌کنندگان اعلام شد');
+}
+function monitorEnd(msg, notify) {
+  const M = MON; if (!M) return; MON = null;
+  clearInterval(M.ping);
+  for (const e of M.pcs.values()) { try { e.pc.close(); } catch {} if (e.audio) e.audio.remove(); }
+  monBar();
+  if (notify) api('POST', `/api/admin/calls/${M.id}/monitor/stop`).catch(() => {});
+  if (msg) toast(msg);
+}
+
+/* ---------- گزارش، باگ، پیشنهاد، دربارهٔ ما ---------- */
+const REASONS = { spam: 'هرزنامه و تبلیغ', scam: 'کلاهبرداری', abuse: 'توهین و آزار', porn: 'محتوای نامناسب', fake: 'جعل هویت', other: 'سایر' };
+function reportUser(u) {
+  let reason = '';
+  const s = sheet(`<h2>🚩 گزارش ${esc(u.name)}</h2><div class="chips" id="rr">${Object.entries(REASONS).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('')}</div><textarea class="f" id="rt" rows="4" maxlength="1000" placeholder="توضیح (اختیاری)"></textarea><button class="btn">ارسال گزارش</button>`);
+  s.querySelectorAll('#rr button').forEach(b => b.onclick = () => { reason = b.dataset.k; s.querySelectorAll('#rr button').forEach(x => x.classList.toggle('on', x === b)); });
+  s.querySelector('.btn').onclick = guard(async () => {
+    if (!reason) return toast('دلیل گزارش را انتخاب کنید');
+    await api('POST', '/api/reports', { type: 'user', target: u.id, reason, text: $('rt').value }); closeSheet(); toast('گزارش شما برای مدیران ارسال شد');
+  });
+}
+function textSheet(title, hint, chips, send) {
+  let kind = chips ? Object.keys(chips)[0] : '';
+  const s = sheet(`<h2>${title}</h2>${chips ? `<div class="chips" id="kc">${Object.entries(chips).map(([k, v]) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}">${v}</button>`).join('')}</div>` : ''}<div class="hint">${hint}</div><textarea class="f" id="rt" rows="6" maxlength="2000" placeholder="بنویسید…"></textarea><button class="btn">ارسال</button>`);
+  if (chips) s.querySelectorAll('#kc button').forEach(b => b.onclick = () => { kind = b.dataset.k; s.querySelectorAll('#kc button').forEach(x => x.classList.toggle('on', x === b)); });
+  s.querySelector('.btn').onclick = guard(async () => { await send($('rt').value, kind); closeSheet(); toast('ارسال شد؛ ممنون از شما 🙏'); });
+}
+const bugSheet = () => textSheet('🐞 گزارش باگ', 'چه اتفاقی افتاد؟ در کدام بخش؟ اطلاعات دستگاه شما به‌صورت خودکار همراه گزارش ارسال می‌شود.', null,
+  text => api('POST', '/api/reports', { type: 'bug', text, info: `v${window.APP_V || '2'} · ${navigator.userAgent} · ${screen.width}x${screen.height}` }));
+const feedbackSheet = () => textSheet('💡 پیشنهاد و انتقاد', 'نظر شما به بهتر شدن ایران گرام کمک می‌کند.', { suggestion: '💡 پیشنهاد', criticism: '📝 انتقاد' },
+  (text, kind) => api('POST', '/api/reports', { type: 'feedback', kind, text }));
+async function aboutPage(alive) {
+  const d = await api('GET', '/api/about'); if (!alive()) return;
+  render('دربارهٔ ما', [
+    { html: `<div class="pad"><div class="banner"><img src="/logo.webp" alt="ایران گرام"></div><b style="text-align:center">${esc(d.name)} · نسخهٔ ${fa(d.version)}</b><div dir="auto" style="white-space:pre-wrap;line-height:2">${esc(d.text)}</div></div>` },
+    me.username === 'sajad' && { items: [{ label: '✏️ ویرایش متن (مدیر ارشد)', go: () => {
+      const s = sheet(`<h2>ویرایش دربارهٔ ما</h2><textarea class="f" id="at" rows="8" maxlength="2000"></textarea><button class="btn">ذخیره</button>`); $('at').value = d.text;
+      s.querySelector('.btn').onclick = guard(async () => { await adminApi('POST', '/about', { text: $('at').value }); closeSheet(); refreshPage(); });
+    } }] },
+    { items: [{ icon: 'bell', label: '🐞 گزارش باگ', go: bugSheet }, { icon: 'bell', label: '💡 پیشنهاد و انتقاد', go: feedbackSheet }] },
+  ]);
+}
+
+/* ---------- ربات‌ها ---------- */
+const copyText = t => { try { navigator.clipboard.writeText(t); toast('کپی شد'); } catch { toast('متن را نگه دارید و کپی کنید'); } };
+function tokenSheet(bot, token) {
+  const base = location.origin;
+  const s = sheet(`<h2>🤖 ${esc(bot.name)}</h2><div class="hint">توکن را فقط یک بار می‌بینید؛ آن را جایی امن نگه دارید و با کسی در میان نگذارید.</div><div class="codeb">${esc(token)}</div><button class="btn" id="cp">کپی توکن</button>
+    <div class="hint">نمونه (دریافت پیام‌ها):</div><div class="codeb">${esc(base)}/api/bot/${esc(token)}/getUpdates?timeout=20</div>`);
+  $('cp').onclick = () => copyText(token);
+}
+async function botsPage(alive) {
+  const { bots } = await api('GET', '/api/bots'); if (!alive()) return;
+  const make = () => {
+    const s = sheet('<h2>🤖 ساخت ربات</h2><input id="bn" placeholder="نام ربات" maxlength="40"><input id="bu" placeholder="نام کاربری (باید به bot ختم شود)، مثل weather_bot" dir="ltr" maxlength="30" autocapitalize="off"><input id="bb" placeholder="توضیح (اختیاری)" maxlength="200"><button class="btn">ساخت</button>');
+    s.querySelector('.btn').onclick = guard(async () => { const d = await api('POST', '/api/bots', { name: $('bn').value, username: $('bu').value, bio: $('bb').value }); tokenSheet(d.bot, d.token); refreshPage(); });
+  };
+  const one = b => () => {
+    const s = sheet(`<h2>🤖 ${esc(b.name)}</h2><div class="mut" style="text-align:center" dir="ltr">@${esc(b.username)}</div>${b.hook ? '<div class="hint">وب‌هوک فعال است</div>' : ''}`);
+    actions(s, [
+      ['💬 باز کردن گفتگو', () => openDM(b.id).then(closePages)],
+      ['🔑 توکن جدید (توکن قبلی باطل می‌شود)', () => confirmSheet('توکن جدید ساخته شود؟ توکن قبلی از کار می‌افتد.', async () => { const d = await api('POST', '/api/bots/' + b.id, { action: 'token' }); tokenSheet(b, d.token); })],
+      ['✏️ تغییر نام', () => { const p = sheet('<h2>نام ربات</h2><input id="bn" maxlength="40"><button class="btn">ذخیره</button>'); $('bn').value = b.name; p.querySelector('.btn').onclick = guard(async () => { await api('POST', '/api/bots/' + b.id, { action: 'edit', name: $('bn').value }); closeSheet(); refreshPage(); }); }],
+      ['🗑 حذف ربات', () => confirmSheet('ربات برای همیشه حذف شود؟', async () => { await api('POST', '/api/bots/' + b.id, { action: 'delete' }); refreshPage(); }), true],
+    ]);
+  };
+  render('ربات‌ها', [
+    { items: bots.map(b => ({ icon: 'user', label: '🤖 ' + b.name, sub: '@' + b.username, go: one(b) })).concat([{ label: '➕ ساخت ربات جدید', go: make }]) },
+    { note: 'ربات‌ها فقط در گفتگوی خصوصی کار می‌کنند و نام کاربری‌شان به bot ختم می‌شود. API شبیه تلگرام است: getMe، getUpdates، sendMessage، editMessageText، setWebhook، deleteWebhook، setMyCommands با آدرس /api/bot/‹توکن›/‹متد›. راهنمای کامل در README.' },
+  ]);
+}
+
+const INTRO = [['💬', 'به ایران گرام خوش آمدید', 'پیام‌رسان فارسی با گفتگوی خصوصی، گروه و کانال؛ سریع، سبک و بدون نیاز به فیلترشکن.'],
+  ['📞', 'تماس صوتی و تصویری', 'با دوستانتان تماس بگیرید، صفحه را به اشتراک بگذارید یا با یک لینک تماس گروهی بسازید.'],
+  ['🎵', 'عکس، موسیقی و موقعیت', 'فایل، آهنگ و موقعیت مکانی خود را در یک ضربه بفرستید؛ پیام‌ها همیشه همگام می‌مانند.'],
+  ['🤖', 'ربات‌ها و شخصی‌سازی', 'ربات بسازید، تم دلخواه را انتخاب کنید و اعلان پیام و تماس را فعال نگه دارید.']];
+function intro() {
+  try { if (store.get('gp_intro') || navigator.webdriver) return; } catch {}
+  let i = 0; const el = document.createElement('div'); el.id = 'intro'; document.body.append(el);
+  const done = () => { el.remove(); try { store.set('gp_intro', '1'); } catch {} };
+  const draw = () => {
+    const [e, h, p] = INTRO[i];
+    el.innerHTML = `<div class="e">${e}</div><h2>${h}</h2><p>${p}</p><div class="dots">${INTRO.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><button class="btn" id="inx">${i === INTRO.length - 1 ? 'شروع کنید' : 'بعدی'}</button><a id="ins">رد کردن</a>`;
+    $('inx').onclick = () => { if (i === INTRO.length - 1) done(); else { i++; draw(); } }; $('ins').onclick = done;
+  };
+  draw();
+}
 const PRIV = {
   phone: ['نمایش شماره موبایل من', 'چه کسی شماره موبایل من را ببیند؟'],
   lastSeen: ['نمایش آخرین بازدید و آنلاین بودن', 'چه کسی آخرین بازدید من را ببیند؟'],
