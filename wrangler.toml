@@ -16,3 +16,5 @@ new_sqlite_classes = ["Chat"]
 [vars]
 MAX_FILE_MB = "50"
 MAX_STORAGE_MB = "4000"
+[ai]
+binding = "AI"
