@@ -65,7 +65,14 @@ header .mut{color:#d5f0ec}
 #msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px;display:flex;flex-direction:column;gap:5px;overscroll-behavior:contain}
 #msgs>:first-child{margin-top:auto}
 #msgs{min-height:0}.ai{display:flex;flex-direction:column;height:100%;background:radial-gradient(circle at top,#2a1458,#07070f 65%)}
-.ai header{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 56px;border-bottom:1px solid #fff2}.ai header small{color:#c4b5fd}.ai #amode button.on{background:#7c3aed;color:#fff}
+.ai header{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 56px;border-bottom:1px solid #fff2}.ai header small{color:#c4b5fd}
+.ai{background:#000!important}.ai header{border:0!important;position:relative}#an2{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:#222;color:#fff}
+.ai .b.assistant{background:none!important;max-width:100%!important;align-self:stretch!important}.ai .b.user{background:#2a2a2a!important}
+.ai footer{margin:8px 12px;padding:6px!important;background:#222;border-radius:30px;align-items:center}.ai footer textarea{border:0!important;background:none!important}
+.ai footer button{width:40px!important;height:40px!important;border:0;border-radius:50%;background:none!important;color:#fff;font-size:20px}.ai footer #as{background:#2f6bff!important}
+.vmode{position:absolute;inset:0;z-index:1;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center}
+.vmode .orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#9ec5ff,#2f6bff 60%,#7c3aed);transition:transform .1s}.vmode p{white-space:pre-wrap;max-height:30%;overflow-y:auto}.vmode button{padding:12px 22px;border:0;border-radius:24px;background:#c62828;color:#fff;font:inherit}
+#shorts.kbtop .ai footer{order:-1;margin-top:64px}.ai #amode button.on{background:#7c3aed;color:#fff}
 .ai #al{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.ai .b{max-width:85%;padding:11px 14px;border-radius:18px;white-space:pre-wrap;background:#ffffff14}
 .ai .b.user{align-self:flex-start;background:linear-gradient(135deg,#7c3aed,#2563eb)}.ai .b.assistant{align-self:flex-end}.ai .b button{display:block;margin-top:10px;padding:9px 14px;border:0;border-radius:12px;background:#f59e0b;color:#000;font:inherit}
 .ai .hello{margin:auto;text-align:center;font-size:42px}.ai .hello b{display:block;font-size:18px}.ai .chips{padding:0 12px;flex-wrap:wrap}
@@ -1446,12 +1453,21 @@ $('shortsBtn').onclick = () => openHub();
 $('supBtn').onclick = () => { closeShorts(); feedbackSheet(); };
 const AIH = [];
 $('aiBtn').onclick = guard(async () => {
-  const box = overlay('<div class="ai"><header><b>✨ دستیار ایران گرام</b><small id="an"></small><div id="amode" class="chips" hidden><button data-mode="chat" class="on">💬 حالت چت</button><button data-mode="panel">🛠 حالت پنل</button></div></header><div id="al"></div><div id="ac" class="chips"></div><footer><button id="af" aria-label="فایل">📎</button><button id="ai" aria-label="ساخت عکس">🎨</button><button id="av" aria-label="تماس صوتی">📞</button><input type="file" id="afile" accept=".txt,.md,.csv,.json,.js,.html,.py,text/*" hidden><textarea id="aq" rows="1" maxlength="2000" placeholder="پیام خود را بنویسید…"></textarea><button id="as" aria-label="ارسال">➤</button></footer></div>');
+  const box = overlay('<div class="ai"><header><button id="an2" aria-label="گفتگوی جدید">📝</button><b>دستیار ایران گرام</b><small id="an"></small><div id="amode" class="chips" hidden><button data-mode="chat" class="on">💬 حالت چت</button><button data-mode="panel">🛠 حالت پنل</button></div></header><div id="al"></div><div id="ac" class="chips"></div><div id="plus" class="chips" hidden><button id="af">📎</button><button id="ai">🎨 ساخت عکس</button></div><footer><button id="ap" aria-label="بیشتر">＋</button><textarea id="aq" rows="1" maxlength="2000" placeholder="از ایران گرام بپرس"></textarea><button id="av" aria-label="ضبط">🎤</button><button id="vmode" aria-label="حالت صوتی">🎧</button><button id="as" aria-label="ارسال">➤</button><input type="file" id="afile" accept=".txt,.md,.csv,.json,.js,.html,.py,text/*" hidden></footer></div>');
+  box.style.bottom = '0';
+  box.querySelector('#ap').onclick = () => { const p = box.querySelector('#plus'); p.hidden = !p.hidden; };
   const q = s => box.querySelector(s);
   let info = await api('GET', '/api/ai');
+  AIH.length = 0; AIH.push(...info.history);
+  q('#an2').onclick = guard(async () => { if (!confirm('گفتگو پاک شود؟')) return; await api('DELETE', '/api/ai'); AIH.length = 0; draw(); });
+  q('#aq').onfocus = () => {
+    const vh = () => window.visualViewport ? visualViewport.height : innerHeight, before = vh();
+    setTimeout(() => { if (!box.isConnected) return; if (before - vh() > 120) box.style.bottom = Math.max(0, innerHeight - vh()) + 'px'; else if (matchMedia('(pointer: coarse)').matches && document.activeElement === q('#aq')) box.classList.add('kbtop'); }, 700);
+  };
+  q('#aq').onblur = () => setTimeout(() => { box.classList.remove('kbtop'); box.style.bottom = '0'; }, 300);
   const quota = () => q('#an').textContent = info.max === null ? '♾ نامحدود' : fa(Math.max(0, info.max - info.used)) + ' پیام از ' + fa(info.max) + ' باقی مانده';
   const draw = () => {
-    q('#al').innerHTML = AIH.map((m, i) => `<div class="b ${m.role}" dir="auto">${esc(m.content)}${m.image ? `<img src="${m.image}" alt="" style="width:100%;border-radius:12px"><a href="${m.image}" download="irangram-ai.jpg">دانلود عکس</a>` : ''}${m.action ? `<button data-run="${i}">✅ تأیید: ${esc(m.action.label)}</button>` : ''}</div>`).join('') || '<div class="hello">✨<b>سلام! چطور کمک کنم؟</b></div>';
+    q('#al').innerHTML = AIH.map((m, i) => `<div class="b ${m.role}" dir="auto">${esc(m.content)}${m.image ? `<img src="${m.image}" alt="" style="width:100%;border-radius:12px"><a href="${m.image}" download="irangram-ai.jpg">دانلود عکس</a>` : ''}${m.action ? `<button data-run="${i}">✅ تأیید: ${esc(m.action.label)}</button>` : ''}</div>`).join('') || `<div class="hello">✨<b style="white-space:pre-wrap">${esc(info.welcome || 'سلام! چطور کمک کنم؟')}</b></div>`;
     q('#al').scrollTop = 1e9;
   };
   q('#ac').innerHTML = (info.admin ? ['اطلاعات @', 'مسدود کن @', 'تیک آبی بده به @'] : ['یک متن تبریک بنویس', 'به انگلیسی ترجمه کن: ', 'یک ایده بده برای ']).map(t => `<button>${t}</button>`).join('');
@@ -1487,6 +1503,64 @@ $('aiBtn').onclick = guard(async () => {
     try { const d = await api('POST', '/api/ai/image', { prompt }); AIH.push({ role: 'user', content: prompt }, { role: 'assistant', content: '🎨', image: 'data:image/jpeg;base64,' + d.image }); q('#aq').value = ''; info = { ...info, max: d.max, used: d.used }; }
     finally { b.disabled = false; b.textContent = '🎨'; quota(); draw(); }
   });
+  q('#vmode').onclick = guard(async () => {
+    const ac = new AudioContext();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const meter = ac.createAnalyser(); ac.createMediaStreamSource(stream).connect(meter);
+    const ui = document.createElement('div'); ui.className = 'vmode';
+    ui.innerHTML = '<div class="orb"></div><p></p><button>پایان گفتگو</button>';
+    box.append(ui);
+    let on = true, source = null, mr = null;
+    const say = t => ui.querySelector('p').textContent = t, orb = ui.querySelector('.orb'), data = new Uint8Array(meter.fftSize);
+    const stop = () => { if (!on) return; on = false; if (mr && mr.state === 'recording') mr.stop(); try { source && source.stop(); } catch {} window.speechSynthesis?.cancel(); stream.getTracks().forEach(t => t.stop()); ac.close(); ui.remove(); };
+    ui.querySelector('button').onclick = stop;
+    box.querySelector('.out').addEventListener('click', stop);
+    const listen = () => new Promise(done => {
+      const parts = []; let heard = false, quiet = Date.now(); const start = Date.now();
+      mr = new MediaRecorder(stream);
+      mr.ondataavailable = e => parts.push(e.data);
+      mr.onstop = () => done(heard ? new Blob(parts) : null);
+      mr.start();
+      const tick = () => {
+        if (mr.state !== 'recording') return;
+        meter.getByteTimeDomainData(data);
+        const level = Math.max(...data.map(v => Math.abs(v - 128)));
+        orb.style.transform = `scale(${1 + level / 90})`;
+        if (level > 12) { heard = true; quiet = Date.now(); }
+        if (!box.isConnected) return stop();
+        if ((heard && Date.now() - quiet > 1400) || Date.now() - start > (heard ? 30000 : 10000)) return mr.stop();
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    const speak = async text => {
+      const d = await api('POST', '/api/ai/tts', { text });
+      if (!on) return;
+      if (d.audio) {
+        const buf = await ac.decodeAudioData(Uint8Array.from(atob(d.audio), c => c.charCodeAt(0)).buffer);
+        return new Promise(r => { source = ac.createBufferSource(); source.buffer = buf; source.connect(ac.destination); source.onended = r; source.start(); });
+      }
+      const synth = window.speechSynthesis, voice = synth && synth.getVoices().find(v => v.lang.startsWith('fa'));
+      if (!voice) { say(text + '\n\n(صدای فارسی تنظیم نشده است)'); return new Promise(r => setTimeout(r, 5000)); }
+      return new Promise(r => { const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.onend = u.onerror = r; synth.speak(u); });
+    };
+    try {
+      while (on) {
+        say('گوش می‌دهم…');
+        const blob = await listen();
+        if (!on) break;
+        if (!blob) { say('چیزی نشنیدم؛ پایان گفتگو'); setTimeout(stop, 1500); break; }
+        say('در حال فکر کردن…');
+        const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+        const v = await api('POST', '/api/ai/voice', { audio: url.slice(url.indexOf(',') + 1) });
+        if (!v.text || !on) continue;
+        AIH.push({ role: 'user', content: v.text });
+        const d = await api('POST', '/api/ai', { messages: AIH.slice(-10).map(m => ({ role: m.role, content: m.content })) });
+        AIH.push({ role: 'assistant', content: d.text }); info = { ...info, max: d.max, used: d.used }; quota(); draw();
+        if (on) { say(d.text); await speak(d.text); }
+      }
+    } catch (e) { stop(); throw e; }
+  });
   const hang = () => { call = false; if (rec && rec.state === 'recording') rec.stop(); window.speechSynthesis?.cancel(); };
   box.querySelector('.out').addEventListener('click', hang);
   q('#av').onclick = guard(async () => {
@@ -1511,7 +1585,13 @@ $('aiBtn').onclick = guard(async () => {
   q('#al').onclick = guard(async e => {
     const b = e.target.closest('[data-run]'); if (!b) return;
     const m = AIH[+b.dataset.run], x = m.action; if (!x) return;
+    if (x.action === 'delete' && !confirm('حساب @' + x.username + ' برای همیشه حذف شود؟ قابل برگشت نیست.')) return;
     b.disabled = true;
+    if (x.action === 'msgadmins') {
+      try { const r = await adminApi('POST', '/ai-message-admins', { text: x.title }); m.action = null; m.content = '✅ برای ' + fa(r.sent) + ' مدیر ارسال شد'; draw(); }
+      finally { b.disabled = false; }
+      return;
+    }
     if (['movie', 'track', 'product'].includes(x.action)) {
       try {
         const need = { movie: 'video/', track: 'audio/' }[x.action];
@@ -1628,7 +1708,7 @@ const stale = (t, fn) => async () => { try { await fn(); } catch (e) { if (tab =
 function drawHome() {
   if (tab !== 'home' || !me) return;
   const tiles = [['#0ea5e933', '🤖', 'هوش مصنوعی', () => $('aiBtn').onclick()], ['#7c3aed33', '💬', 'گفتگوی جدید', () => { setTab('chats'); $('search').focus(); }], ['#2563eb33', '👥', 'گروه جدید', () => createSheet('group')], ['#0ea5e933', '📢', 'کانال جدید', () => createSheet('channel')], ['#db277733', '🤖', 'ربات‌ها', () => openPage(botsPage)],
-    ['#f59e0b33', '🎮', 'بازی و ستاره', () => openPage(walletPage)], ['#16a34a33', '📦', 'سفارش‌های من', () => openPage(ordersPage)], ['#f9731633', '🔖', 'ذخیره‌شده', openSaved], ['#22b8ff33', '⚙️', 'تنظیمات', () => openPage(settingsPage)]];
+    ['#f59e0b33', '<img src="data:image/jpeg;base64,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" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">', 'بازی و ستاره', () => openPage(walletPage)], ['#16a34a33', '📦', 'سفارش‌های من', () => openPage(ordersPage)], ['#f9731633', '🔖', 'ذخیره‌شده', openSaved], ['#22b8ff33', '⚙️', 'تنظیمات', () => openPage(settingsPage)]];
   const st = V.stars, on = onlineList.filter(u => u.id !== me.id);
   const mus = V.music ? V.music.tracks.slice(0, 12) : [], mov = V.movies ? V.movies.items.slice(0, 12) : [];
   paint(`<div class="sh"><img src="/logo-round.webp" alt="" style="width:32px;height:32px;border-radius:50%"><h1>ایران گرام</h1>${isPro() ? '<span class="chip gold">👑 PRO</span>' : '<span class="chip" data-go="pro">👑 PRO</span>'}<span class="chip" data-go="wallet">⭐ ${fa(me.stars || 0)}</span></div>
@@ -2303,14 +2383,14 @@ async function adminHome(alive) {
     { title: 'آمار', html: `<div class="stats">${box(d.users, 'کاربران')}${box(d.online, 'آنلاین')}${box(d.today, 'جدید ۲۴ساعت')}${box(d.banned, 'مسدود')}${box(d.suspended, 'تعلیق')}${box(d.verified, 'تیک آبی')}${box(d.groups, 'گروه')}${box(d.channels, 'کانال')}${box(d.messages, 'پیام ارسال‌شده')}${box(d.pros || 0, '👑 PRO')}${box(d.orders || 0, 'سفارش باز')}${box(d.tracks || 0, 'آهنگ')}${box(d.movies || 0, 'فیلم/سریال')}</div><div class="note">فضای فایل‌ها: ${sizeStr(d.storage)} از ${sizeStr(d.maxStorage)}</div>` },
     full && { title: 'سلامت سرور', html: '<div class="pad" id="health">در حال سنجش…</div>' },
     ...v2Items(),
-    !full && (canDo('users') || canDo('reports')) && { title: 'مدیریت', items: [canDo('users') && { icon: 'user', label: 'کاربران و حساب‌ها', go: users('all') }, canDo('reports') && { icon: 'user', label: '📋 گزارش‌ها و پیشنهادها', go: () => openPage(adminReports) }].filter(Boolean) },
+    !full && (canDo('users') || canDo('reports')) && { title: 'مدیریت', items: [canDo('users') && { icon: 'user', label: 'کاربران و حساب‌ها', go: users('all') }, canDo('reports') && { icon: 'user', label: '📋 گزارش‌ها و پیشنهادها', go: () => openPage(adminReports) }, isSuper() && { icon: 'user', label: '⚙️ تنظیم هوش مصنوعی', go: () => openPage(adminAiSettings) }, canDo('reports') && { icon: 'user', label: '🤖 گزارش‌های هوش مصنوعی', go: () => openPage(adminAiReports) }].filter(Boolean) },
     full && { title: 'مدیریت', items: [
       { icon: 'user', label: 'کاربران و حساب‌ها', value: fa(d.users), go: users('all') },
       { icon: 'bell', label: 'کاربران آنلاین', value: fa(d.online), go: users('online') },
       { icon: 'devices', label: 'گروه‌ها و کانال‌ها', value: fa(d.groups + d.channels), go: () => openPage(adminChats()) },
       { icon: 'devices', label: '🌐 سرورها', go: () => openPage(adminServers) },
       { icon: 'bell', label: '🎧 نظارت بر تماس', go: () => openPage(adminMonitor) },
-      { icon: 'user', label: '📋 گزارش‌ها و پیشنهادها', go: () => openPage(adminReports) },
+      { icon: 'user', label: '📋 گزارش‌ها و پیشنهادها', go: () => openPage(adminReports) }, { icon: 'user', label: '🤖 گزارش‌های هوش مصنوعی', go: () => openPage(adminAiReports) },
       { icon: 'timer', label: 'گزارش عملیات مدیران', go: () => openPage(adminLog) },
     ] },
     { items: [{ label: '🔄 تازه‌سازی', go: refreshPage }] },
@@ -2530,6 +2610,18 @@ async function adminMonitor(alive) {
 /* ---------- گزارش‌ها: کاربر، باگ، پیشنهاد و انتقاد ---------- */
 let repType = '', repStatus = 'new';
 const REPT = { user: '🚩 گزارش کاربر', bug: '🐞 باگ', feedback: '💡 پیشنهاد و انتقاد' };
+async function adminAiSettings(alive) {
+  const d = await adminApi('GET', '/ai-settings'); if (!alive()) return;
+  render('تنظیم هوش مصنوعی', `<div class="card"><div class="pad"><b>اطلاعاتی که ربات باید بداند (آپدیت‌ها، قوانین…)</b><textarea class="f" id="aiI" rows="8" maxlength="3000">${esc(d.info)}</textarea><b>پیام شروع گفتگو</b><textarea class="f" id="aiW" rows="3" maxlength="500">${esc(d.welcome)}</textarea><b>کلمات ممنوع اضافه (با ویرگول جدا کنید)</b><textarea class="f" id="aiB" rows="3">${esc(d.bad)}</textarea><button class="btn" id="aiS">ذخیره</button><hr><b>پیام ربات به پیوی مدیرها</b><textarea class="f" id="aiM" rows="3" maxlength="1000">خسته نباشید 🌷</textarea><button class="btn" id="aiMS">ارسال به مدیرها</button></div></div>`);
+  $('aiMS').onclick = guard(async () => { const r = await adminApi('POST', '/ai-message-admins', { text: $('aiM').value }); toast('برای ' + fa(r.sent) + ' مدیر ارسال شد'); });
+  $('aiS').onclick = guard(async () => { await adminApi('POST', '/ai-settings', { info: $('aiI').value, welcome: $('aiW').value, bad: $('aiB').value }); toast('ذخیره شد'); });
+}
+async function adminAiReports(alive) {
+  const d = await adminApi('GET', '/ai-reports'); if (!alive()) return;
+  const K = { bug: '🐞 باگ', idea: '💡 ایده', other: '📝 سایر', abuse: '🚫 کلمهٔ رکیک' };
+  render('گزارش‌های هوش مصنوعی', d.reports.map(r => `<div class="card"><div class="pad"><b>${K[r.kind]}</b> — @${esc(r.by)}${r.uid ? ` <small dir="ltr">ID: ${esc(r.uid)}</small>` : ''}<div class="txt" dir="auto" style="white-space:pre-wrap">${esc(r.text)}</div><button class="btn" data-air="${esc(r.id)}">حذف</button></div></div>`).join('') || '<div class="card"><div class="pad mut">هنوز گزارشی نیست.</div></div>');
+  $('pageBody').querySelectorAll('[data-air]').forEach(b => b.onclick = guard(async () => { await adminApi('DELETE', '/ai-reports/' + b.dataset.air); refreshPage(); }));
+}
 async function adminReports(alive) {
   const { reports } = await adminApi('GET', `/reports?type=${repType}&status=${repStatus}`); if (!alive()) return;
   const chip = (k, v, cur, name) => `<button data-${name}="${k}" class="${cur === k ? 'on' : ''}">${v}</button>`;
